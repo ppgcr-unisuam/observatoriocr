@@ -36,7 +36,7 @@ navbar:
         - text: "-Programa-"
           href: [programa.html]
         - text: "Área de avaliação"
-          href: [programa#area-avaliacao.html]
+          href: [programa.html#area-avaliacao]
         - text: "Área de concentração"
           href: [programa.html#area-concentracao]
         - text: "Linhas de pesquisa"

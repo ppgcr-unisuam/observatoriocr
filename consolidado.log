@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.16)  29 NOV 2026 19:02
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.16)  29 NOV 2026 19:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1940,17 +1940,17 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 [2]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 254.
+(Font)              scaled to size 9.0pt on input line 256.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 254.
+(Font)              scaled to size 6.0pt on input line 256.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 9.00082pt on input line 254.
+(Font)              scaled to size 9.00082pt on input line 256.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00055pt on input line 254.
+(Font)              scaled to size 6.00055pt on input line 256.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.99904pt on input line 254.
+(Font)              scaled to size 8.99904pt on input line 256.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 254.
+(Font)              scaled to size 5.99936pt on input line 256.
 [1
 
 
@@ -1961,6 +1961,12 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 
 ] [4
 
+] [5
+
+] [6
+
+] [7
+
 ]
 Missing character: There is no τ (U+03C4) in font [lmroman10-regular]:mapping=t
 ex-text;!
@@ -1970,7 +1976,7 @@ type bmp)
 File: consolidado_files/figure-latex/correlacao-alunos-defesas-1.png Graphic fi
 le (type bmp)
 <consolidado_files/figure-latex/correlacao-alunos-defesas-1.png>
-[5
+[8
 
 
 ]
@@ -1980,7 +1986,7 @@ type bmp)
 File: consolidado_files/figure-latex/correlacao-alunos-artigos-1.png Graphic fi
 le (type bmp)
 <consolidado_files/figure-latex/correlacao-alunos-artigos-1.png>
-[6
+[9
 
 ]
 File: consolidado_files/figure-latex/series-egressos-artigos-1.png Graphic file
@@ -1989,27 +1995,27 @@ File: consolidado_files/figure-latex/series-egressos-artigos-1.png Graphic file
 File: consolidado_files/figure-latex/correlacao-egressos-artigos-1.png Graphic 
 file (type bmp)
 <consolidado_files/figure-latex/correlacao-egressos-artigos-1.png>
-[7
+[10
 
-] [8
+] [11
 
 ]
 File: consolidado_files/figure-latex/sobrevida-titulacao-1.png Graphic file (ty
 pe bmp)
 <consolidado_files/figure-latex/sobrevida-titulacao-1.png>
-[9
+[12
 
 ]
 File: consolidado_files/figure-latex/sobrevida-primeira-producao-1.png Graphic 
 file (type bmp)
 <consolidado_files/figure-latex/sobrevida-primeira-producao-1.png>
-[10
+[13
 
 ]
 File: consolidado_files/figure-latex/sobrevida-ultima-producao-1.png Graphic fi
 le (type bmp)
 <consolidado_files/figure-latex/sobrevida-ultima-producao-1.png>
-[11
+[14
 
 ] (./consolidado.aux)
  ***********
@@ -2018,12 +2024,12 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 40647 strings out of 468174
- 816004 string characters out of 5433150
- 1415690 words of memory out of 5000000
- 68711 multiletter control sequences out of 15000+600000
+ 40656 strings out of 468174
+ 816172 string characters out of 5433150
+ 1417347 words of memory out of 5000000
+ 68720 multiletter control sequences out of 15000+600000
  636606 words of font info for 109 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  99i,18n,126p,1457b,504s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on consolidado.pdf (13 pages).
+Output written on consolidado.pdf (16 pages).

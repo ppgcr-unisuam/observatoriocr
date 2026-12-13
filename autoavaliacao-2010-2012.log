@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.16)  13 DEC 2026 11:17
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.16)  13 DEC 2026 12:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2642,23 +2642,42 @@ Underfull \hbox (badness 1158) in paragraph at lines 2212--2212
 
 [69
 
-] [70
+]
+File: autoavaliacao-2010-2012_files/figure-latex/3-2-2-sintese-ods-1.png Graphi
+c file (type bmp)
+<autoavaliacao-2010-2012_files/figure-latex/3-2-2-sintese-ods-1.png>
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 9.0pt on input line 2266.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 6.0pt on input line 2266.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 9.00082pt on input line 2266.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 6.00055pt on input line 2266.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 8.99904pt on input line 2266.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 5.99936pt on input line 2266.
+[70
+
 
 ]
 File: site.png Graphic file (type bmp)
 <site.png>
-[71]
+[71
+
+]
 File: observatorio.png Graphic file (type bmp)
 <observatorio.png>
 [72] [73
 
 ] [74] [75]
-Underfull \hbox (badness 2245) in paragraph at lines 2307--2307
+Underfull \hbox (badness 2245) in paragraph at lines 2354--2354
 []\TU/lmr/m/n/10 Associação Brasileira de Pesquisa e Pós-
  []
 
 
-Underfull \hbox (badness 2245) in paragraph at lines 2307--2307
+Underfull \hbox (badness 2245) in paragraph at lines 2354--2354
 []\TU/lmr/m/n/10 Associação Brasileira de Pesquisa e Pós-
  []
 
@@ -2672,11 +2691,11 @@ LaTeX Warning: There were multiply-defined labels.
 
  ) 
 Here is how much of TeX's memory you used:
- 46247 strings out of 468174
- 969683 string characters out of 5433150
+ 46330 strings out of 468174
+ 972765 string characters out of 5433150
  1659875 words of memory out of 5000000
- 74323 multiletter control sequences out of 15000+600000
- 631776 words of font info for 79 fonts, out of 8000000 for 9000
+ 74392 multiletter control sequences out of 15000+600000
+ 633722 words of font info for 93 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  99i,19n,126p,1469b,2743s stack positions out of 10000i,1000n,20000p,200000b,200000s
 

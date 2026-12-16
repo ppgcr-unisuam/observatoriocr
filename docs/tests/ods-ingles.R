@@ -1,15 +1,13 @@
 # Executar da raiz com Rscript --vanilla tests/ods-ingles.R
 source("Scripts/classificar-ods.R")
 arquivo <- tempfile()
-controle <- tempfile()
-cota <- paste0(format(Sys.time(), "%Y-%m", tz = "America/Los_Angeles"), ":450000")
 en <- "Climate change and global warming are environmental risks."
 pt <- "Erradicação da pobreza e da fome."
 es <- "Educación de calidad."
 textos <- c(en, pt, es, pt)
 traducao <- c("Eradication of poverty and hunger.", "Quality education.")
 preparar <- function(x) resumos_em_ingles_ods(
-  x, arquivo, online = TRUE, controle = controle, configuracao = cota, autenticar = function() NULL,
+  x, arquivo, online = TRUE, autenticar = function() NULL,
   detectar = function(lote) {
     stopifnot(identical(lote, unique(textos)))
     data.frame(language = c("en", "pt", "es"))
@@ -56,8 +54,7 @@ entradas <- dplyr::left_join(p, r, by = "DOI", na_matches = "never")
 entradas <- entradas[order(entradas$id_producao), ]
 saida <- classificar_ods(entradas, function(x) {
   stopifnot(identical(x, c(es, es, pt, pt, en)))
-  resumos_em_ingles_ods(x, arquivo, TRUE, controle = controle, configuracao = cota,
-                        function() NULL, function(lote) {
+  resumos_em_ingles_ods(x, arquivo, TRUE, function() NULL, function(lote) {
     stopifnot(identical(lote, c(es, pt, en)))
     data.frame(language = c("es","pt","en"))
   }, function(lote, target, format) {
@@ -70,4 +67,3 @@ stopifnot(identical(saida$id_producao, as.character(1:6)),
           all(saida$Fonte[3:5] == "Título (Sucupira)"),
           saida$ODS[6] == "Título indisponível", !saida$analisado[6])
 unlink(arquivo)
-unlink(controle, recursive = TRUE)

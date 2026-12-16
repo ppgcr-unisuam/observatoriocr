@@ -3,91 +3,58 @@ autenticar_ods <- function() {
   if (!requireNamespace("googleLanguageR", quietly = TRUE)) {
     stop("Instale googleLanguageR para detectar o idioma dos textos ODS.")
   }
-  chave <- Sys.getenv("GL_AUTH", unset = Sys.getenv("GOOGLE_APPLICATION_CREDENTIALS"))
+  chave <- chave_google_ods()
   if (!nzchar(chave) || !file.exists(chave)) {
     stop("Defina GL_AUTH com o caminho do JSON da conta de serviço do Google Cloud.")
   }
   googleLanguageR::gl_auth(path.expand(chave))
 }
 
-# Em ~/.Renviron, informe o mês e o teto TOTAL reservado ao projeto, por exemplo
-# ODS_GOOGLE_COTA=2026-12:400000. Use apenas o saldo gratuito disponível.
-# Sem confirmação mensal, só há detecção local e leitura das traduções salvas.
-cota_ods <- function(mes, configuracao = Sys.getenv("ODS_GOOGLE_COTA")) {
-  if (!grepl(paste0("^", mes, ":[0-9]{1,6}$"), configuracao)) return(0)
-  min(450000, as.numeric(sub(".*:", "", configuracao)))
+chave_google_ods <- function() {
+  caminhos <- Sys.getenv(c("GL_AUTH", "GOOGLE_APPLICATION_CREDENTIALS"), names = FALSE)
+  validos <- nzchar(caminhos) & file.exists(caminhos) & !dir.exists(caminhos)
+  if (any(validos)) caminhos[which(validos)[1]] else ""
 }
 
 resumos_em_ingles_ods <- function(textos, arquivo = "cache/ods-ingles.rds",
                                   online = curl::has_internet(),
                                   autenticar = autenticar_ods,
                                   detectar = googleLanguageR::gl_translate_detect,
-                                  traduzir = googleLanguageR::gl_translate,
-                                  controle = ".ods-consumo",
-                                  configuracao = Sys.getenv("ODS_GOOGLE_COTA")) {
+                                  traduzir = googleLanguageR::gl_translate) {
   cache <- if (file.exists(arquivo)) readRDS(arquivo) else
     data.frame(original = character(), idioma = character(), ingles = character())
   resultado <- function() cache$ingles[match(textos, cache$original)]
   novos <- setdiff(textos, cache$original)
-  mes_atual <- function() format(Sys.time(), "%Y-%m", tz = "America/Los_Angeles")
-  mes <- mes_atual()
-  limite <- cota_ods(mes, configuracao)
-  if (!length(novos) || !limite || !online) return(resultado())
-
-  # Separado do cache para que uma limpeza não libere novamente a franquia.
-  dir.create(controle, recursive = TRUE, showWarnings = FALSE)
-  trava <- file.path(controle, "em-uso")
-  if (!dir.create(trava, showWarnings = FALSE)) {
-    warning("Controle de consumo ODS ocupado ou indisponível. Nenhum envio.")
+  if (!length(novos) || !online) return(resultado())
+  if (identical(autenticar, autenticar_ods) && !nzchar(chave_google_ods())) {
+    warning("Traduções pendentes. Defina GL_AUTH com o caminho da credencial do Google Cloud.")
     return(resultado())
   }
-  on.exit(unlink(trava, recursive = TRUE), add = TRUE)
-  registro <- file.path(controle, paste0(mes, ".rds"))
-  usado <- if (file.exists(registro)) readRDS(registro) else 0
-  stopifnot(is.numeric(usado), length(usado) == 1, is.finite(usado), usado >= 0)
-  # Debitar antes da chamada. Uma falha ou interrupção não devolve caracteres.
-  reservar <- function(n) {
-    if (mes_atual() != mes || usado + n > limite) return(FALSE)
-    temporario <- tempfile(tmpdir = controle)
-    saveRDS(usado + n, temporario)
-    if (!file.rename(temporario, registro)) stop("Falha ao registrar consumo ODS.")
-    usado <<- usado + n
-    TRUE
-  }
 
-  autenticado <- FALSE
-  for (grupo in split(novos, ceiling(seq_along(novos) / 10))) {
-    # Detectar em uma amostra e prever a tradução integral antes de iniciar.
-    # Textos menores ainda podem caber no saldo restante.
-    saldo <- limite - usado
-    incluir <- logical(length(grupo))
-    for (i in seq_along(grupo)) {
-      tamanho <- nchar(grupo[i], type = "chars")
-      custo <- min(300, tamanho) + tamanho
-      if (custo <= saldo) {
-        incluir[i] <- TRUE
-        saldo <- saldo - custo
-      }
-    }
-    lote <- grupo[incluir]
-    if (!length(lote)) next
-    if (!autenticado) {
-      autenticar()
-      autenticado <- TRUE
-      dir.create(dirname(arquivo), recursive = TRUE, showWarnings = FALSE)
-    }
+  autenticar()
+  dir.create(dirname(arquivo), recursive = TRUE, showWarnings = FALSE)
+  # A divisão em lotes permite retomar do último resultado salvo após erro da API.
+  for (lote in split(novos, ceiling(seq_along(novos) / 10))) {
     amostra <- substr(lote, 1, 300)
-    if (!reservar(sum(nchar(amostra)))) break
-    idioma <- tolower(trimws(detectar(amostra)$language))
-    if (length(idioma) != length(lote) || anyNA(idioma) ||
-        any(idioma %in% c("", "und"))) {
-      stop("Idioma indeterminado em um lote de textos ODS.")
-    }
+    idioma <- tryCatch(tolower(trimws(detectar(amostra)$language)), error = function(e) {
+      warning("Detecção interrompida. Os lotes salvos serão mantidos. ", conditionMessage(e))
+      NULL
+    })
+    if (is.null(idioma)) break
+    if (length(idioma) != length(lote)) stop("Resposta de detecção incompleta.")
+    # Para idioma incerto, a tradução usa a detecção automática do texto completo.
+    idioma[is.na(idioma) | idioma == ""] <- "und"
     ingles <- lote
     outros <- !grepl("^en(-|$)", idioma)
     if (any(outros)) {
-      if (!reservar(sum(nchar(lote[outros])))) break
-      resposta <- traduzir(lote[outros], target = "en", format = "text")$translatedText
+      resposta <- tryCatch(
+        traduzir(lote[outros], target = "en", format = "text")$translatedText,
+        error = function(e) {
+          warning("Tradução interrompida. Os lotes salvos serão mantidos. ", conditionMessage(e))
+          NULL
+        }
+      )
+      if (is.null(resposta)) break
       if (length(resposta) != sum(outros) || anyNA(resposta) ||
           any(!nzchar(trimws(resposta)))) {
         stop("Tradução incompleta em um lote de textos ODS.")

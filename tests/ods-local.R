@@ -1,14 +1,14 @@
-# Regressão: sem franquia, os textos já em inglês continuam disponíveis.
+# Regressão: sem rede, os textos já em inglês continuam disponíveis.
 source("Scripts/classificar-ods.R")
 en <- "Effects of physical activity on the quality of life of older adults"
 pt <- "Efeitos da atividade física na qualidade de vida de idosos"
 x <- c(en, pt, en)
-sem_cota <- function(textos) {
+sem_rede <- function(textos) {
   stopifnot(identical(textos, pt))
-  resumos_em_ingles_ods(textos, tempfile(), online = TRUE, configuracao = "",
+  resumos_em_ingles_ods(textos, tempfile(), online = FALSE,
                         autenticar = function() stop("Chamada indevida ao Google"))
 }
-y <- preparar_textos_ods(x, reconhecer = function(u) u == en, traduzir = sem_cota)
+y <- preparar_textos_ods(x, reconhecer = function(u) u == en, traduzir = sem_rede)
 stopifnot(identical(y, c(en, NA_character_, en)))
 if (Sys.info()[["sysname"]] == "Darwin") {
   stopifnot(identical(ingles_local_ods(c(en, pt)), c(TRUE, FALSE)),

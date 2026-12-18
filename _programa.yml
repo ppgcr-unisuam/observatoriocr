@@ -1,0 +1,37 @@
+---
+# Endereços usados nas páginas e nos relatórios deste programa.
+href: https://ppgcr-unisuam.github.io/observatoriocr/
+repository_url: https://github.com/FerreiraAS
+# Prévias de compartilhamento. A imagem deve estar disponível no site.
+previa:
+  observatorio: "Observatório UNISUAM"
+  programa: "Programa de Pós-Graduação em Ciências da Reabilitação"
+  imagem: "observatorio.png"
+
+# Altere a URL abaixo mantendo &site_ppg. O menu a reutiliza com *site_ppg.
+site_ppg: &site_ppg https://hs.unisuam.edu.br/ppgcr-ciencias-da-reabilitacao
+
+# Os itens à direita podem ser reordenados, adicionados ou removidos.
+navbar:
+  right:
+    - text: ""
+      icon: "fa-share-nodes"
+      menu:
+        - text: "E-mail"
+          icon: "fa-envelope"
+          href: [mailto:secretariacr@souunisuam.com.br]
+        - text: "Site"
+          icon: "fa-globe"
+          href: [*site_ppg]
+        - text: "Instagram"
+          icon: "fa-instagram"
+          href: [https://www.instagram.com/ppgcr_unisuam/]
+        - text: "Facebook"
+          icon: "fa-facebook"
+          href: [https://www.facebook.com/people/Ciências-da-Reabilitação/100010029900421/]
+        - text: "Observatório CAPES"
+          icon: "fa-binoculars"
+          href: [https://sucupira-v2.capes.gov.br/observatorio/detalhamento/programas/204340]
+    - text: ""
+      icon: "fa-github"
+      href: [https://github.com/FerreiraAS/observatorio]

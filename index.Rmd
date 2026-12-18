@@ -1,5 +1,6 @@
 ---
 title: OBSERVATÓRIO
+site: 'function(input) base::source(file.path(input, "Scripts/site.R"), local = TRUE)$value'
 output:
   html_document:
     toc: false
@@ -12,6 +13,10 @@ output:
 ---
 
 <!--set up-->
+```{r previa, include = FALSE, eval = knitr::is_html_output()}
+source("Scripts/previa.R", local = TRUE)
+```
+
 ```{r setup, include = FALSE, echo = FALSE, warning = FALSE, message = FALSE, fig.align = 'center', out.width = "100%", results = "hide"}
 knitr::opts_chunk$set(
   echo = FALSE,
@@ -2050,6 +2055,15 @@ titulos_ods <- grep("^## [*][*]ODS [0-9]+ ", readLines("ods.Rmd", warn = FALSE),
 titulos_ods <- sub("^## [*][*](.*)[*][*] .*", "\\1", titulos_ods)
 donut_ods(dados_ods, titulos_ods, no_index = TRUE)
 source("Scripts/fonte-ods.R", local = knitr::knit_global())
+```
+
+```{r sintese-ods-alluvial, eval = has.sucupira.files && "id_producao" %in% names(dados_ods), dev.args = list(bg = "transparent"), fig.width = 10, fig.height = 8, out.width = "100%", results = "asis"}
+source("Scripts/alluvial-ods.R", local = knitr::knit_global())
+fluxo_ods <- alluvial_ods(dados_ods, produtos, cores_ods)
+if (!is.null(fluxo_ods)) {
+  print(fluxo_ods)
+  source("Scripts/fonte-ods.R", local = knitr::knit_global())
+}
 ```
 
 ```{r sintese-ods-carousel-1, eval = has.sucupira.files && !is.null(grafico_ods)}

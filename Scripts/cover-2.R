@@ -33,7 +33,7 @@ texto <- paste0(
   ),
   ". ",
   "Relatório de autoavaliação elaborado computacionalmente pelo Observatório do Programa disponível em ",
-  yaml::read_yaml(file = "./_site.yml")$href,
+  yaml::read_yaml("_programa.yml")$href,
   ". ",
   paste0("Atualizado em ", format(Sys.Date(), "%d/%m/%Y")),
   ". ",

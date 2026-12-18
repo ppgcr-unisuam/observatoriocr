@@ -198,10 +198,12 @@ marcar_docente_sem_vinculo <- function(tabela, anos.colunas = quadrienal.vigente
 }
 ```
 
-```{r cover-one, echo = FALSE, include = FALSE, eval = all(render_document, knitr::is_html_output())}
+```{r cover-one, echo = FALSE, include = FALSE, eval = knitr::is_latex_output()}
 source("Scripts/cover-1.R", local = knitr::knit_global())
-pdf.file.name <-
-  paste0("autoavaliacao-", min(quadrienal.vigente), "-", max(quadrienal.vigente), ".pdf")
+```
+
+```{r cover-two, include = FALSE, eval = knitr::is_latex_output()}
+pdf.file.name <- sub("[.]html$", ".pdf", params$pagina_html)
 source("Scripts/cover-2.R", local = knitr::knit_global())
 ```
 

@@ -3,7 +3,6 @@ title: Observatório
 date: '`r format(Sys.Date())`'
 author:
   - name: Arthur de Sá Ferreira
-  - email: "arthur_sf@icloud.com"
 repository_url: !expr yaml::read_yaml("_programa.yml")$repository_url
 creative_commons: CC BY-NC
 output_dir: docs
@@ -23,6 +22,8 @@ exclude:
   - cache
   - Impacto
   - "Lattes xml"
+  - _Modelos
+  - "*.zip"
   - Metrics
   # Scripts/site.R copia apenas os dois logotipos após a renderização.
   - PPG

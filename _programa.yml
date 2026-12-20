@@ -1,15 +1,14 @@
 ---
-# Substitua os endereços de exemplo antes da publicação.
-href: https://example.org/observatorio/
-repository_url: &repositorio https://github.com/ORGANIZACAO/REPOSITORIO
-site_ppg: &site_ppg https://example.org/programa
+# Endereços usados nas páginas e nos relatórios deste programa.
+href: https://ppgcr-unisuam.github.io/observatoriocr/
+repository_url: &repositorio https://github.com/ppgcr-unisuam/observatoriocr
+site_ppg: &site_ppg https://hs.unisuam.edu.br/ppgcr-ciencias-da-reabilitacao
 previa:
-  observatorio: "Observatório da IES"
-  programa: "Programa de Pós-Graduação em NOME DO PROGRAMA"
+  observatorio: "Observatório UNISUAM"
+  programa: "Programa de Pós-Graduação em Ciências da Reabilitação"
   imagem: "observatorio.png"
 
 # Mantenha *site_ppg e *repositorio para reutilizar os campos acima.
-# Edite ou remova as redes sociais que não forem usadas.
 navbar:
   right:
     - text: ""
@@ -17,19 +16,19 @@ navbar:
       menu:
         - text: "E-mail"
           icon: "fa-envelope"
-          href: ["mailto:secretaria@example.org"]
+          href: [mailto:secretariacr@souunisuam.com.br]
         - text: "Site"
           icon: "fa-globe"
           href: [*site_ppg]
         - text: "Instagram"
           icon: "fa-instagram"
-          href: ["https://www.instagram.com/SEU_PERFIL/"]
+          href: [https://www.instagram.com/ppgcr_unisuam/]
         - text: "Facebook"
           icon: "fa-facebook"
-          href: ["https://www.facebook.com/SEU_PERFIL/"]
+          href: [https://www.facebook.com/people/Ciências-da-Reabilitação/100010029900421/]
         - text: "Observatório CAPES"
           icon: "fa-binoculars"
-          href: ["https://sucupira-v2.capes.gov.br/observatorio/detalhamento/programas/ID_DO_PROGRAMA"]
+          href: [https://sucupira-v2.capes.gov.br/observatorio/detalhamento/programas/204340]
     - text: ""
       icon: "fa-github"
       href: [*repositorio]
